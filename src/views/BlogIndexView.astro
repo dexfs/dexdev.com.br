@@ -1,8 +1,9 @@
 ---
+import PostList from '../components/PostList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Lang } from '../i18n/ui';
-import { formatDate, localizePath, useTranslations } from '../i18n/utils';
-import { getListing, postLang, postSlug } from '../lib/posts';
+import { localizePath, useTranslations } from '../i18n/utils';
+import { getListing, getTags } from '../lib/posts';
 
 interface Props {
 	lang: Lang;
@@ -10,7 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const listing = await getListing(lang);
+const [listing, tags] = await Promise.all([getListing(lang), getTags(lang)]);
 ---
 
 <BaseLayout
@@ -19,25 +20,24 @@ const listing = await getListing(lang);
 	lang={lang}
 	alternates={{ en: localizePath('en', 'blog'), pt: localizePath('pt', 'blog') }}
 >
-	<h1 class="text-3xl font-bold">{t('blog.title')}</h1>
-	{listing.length === 0 && <p class="mt-6">{t('blog.empty')}</p>}
-	<ul class="mt-6 space-y-3">
-		{
-			listing.map(({ post, foreign }) => (
-				<li>
-					<time class="mr-3 font-mono text-xs" datetime={post.data.pubDate.toISOString()}>
-						{formatDate(post.data.pubDate, lang)}
-					</time>
-					<a
-						href={localizePath(postLang(post), `blog/${postSlug(post)}`)}
-						lang={foreign ? postLang(post) : undefined}
-					>
-						{post.data.title}
-					</a>
-					{foreign && <span class="ml-2 text-sm opacity-70">{t('blog.otherLang')}</span>}
-					{post.data.draft && <span class="ml-2 font-mono text-xs uppercase">draft</span>}
-				</li>
-			))
-		}
-	</ul>
+	<h1 class="font-display text-5xl font-semibold tracking-tight">{t('blog.title')}</h1>
+	<p class="mt-4 text-lg text-ink-muted">{t('blog.description')}</p>
+
+	{
+		tags.length > 0 && (
+			<ul class="mt-8 flex flex-wrap gap-1.5" aria-label={t('tags.all')}>
+				{tags.map((tag) => (
+					<li>
+						<a href={localizePath(lang, `tags/${tag.slug}`)} class="chip inline-block transition-colors hover:border-accent hover:text-accent-ink">
+							#{tag.name} <span class="figure opacity-60">{tag.entries.length}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+
+	<div class="mt-12">
+		{listing.length > 0 ? <PostList lang={lang} entries={listing} /> : <p class="text-ink-muted">{t('blog.empty')}</p>}
+	</div>
 </BaseLayout>

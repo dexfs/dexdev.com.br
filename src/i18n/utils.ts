@@ -35,5 +35,7 @@ export function formatDate(date: Date, lang: Lang): string {
 		year: 'numeric',
 		month: 'short',
 		day: 'numeric',
+		// Frontmatter dates are parsed as UTC midnight; formatting in local time would shift them a day back in Brazil.
+		timeZone: 'UTC',
 	});
 }

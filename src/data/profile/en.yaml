@@ -1,0 +1,45 @@
+# Source: EN CV. Hero and summary are verbatim; no phone, e-mail or city.
+name: André Ferreira Santos
+title: Senior Software Engineer (Go, Node.js, React.js)
+headline: >-
+  Senior Software Engineer with 10+ years of experience specializing in backend development and
+  scalable systems using Go, Node.js, NestJS, TypeScript, Redis, Kafka, and AWS.
+summary:
+  - >-
+    Senior Software Engineer with 10+ years of experience specializing in backend development and
+    scalable systems using Go, Node.js, NestJS, TypeScript, Redis, Kafka, and AWS. Strong background
+    in full stack development, including React.js.
+  - >-
+    Experienced in building reliable payment platforms, financial reconciliation systems, and event
+    driven microservices. Proven track record of improving system performance and reliability,
+    including processing over 300K credit card invoices monthly, reducing recurring production
+    issues by 60%, and cutting card verification false negatives by 50%.
+  - >-
+    Product oriented engineer focused on software quality, business impact, and continuous
+    improvement, leveraging generative AI tools to streamline development workflows and problem
+    solving.
+impact:
+  - value: 10+
+    label: years building backend and full stack systems
+  - value: 300K+
+    label: credit card invoices processed monthly
+  - value: −60%
+    label: recurring production issues
+  - value: −50%
+    label: card verification false negatives
+skills:
+  - group: Languages & Frameworks
+    items: [Go, JavaScript, TypeScript, Node.js, NestJS, React.js]
+  - group: Databases
+    items: [PostgreSQL, MySQL, MongoDB, Redis]
+  - group: Architecture & Integration
+    items: [Microservices, Monoliths, REST APIs, Event-Driven Architecture, Kafka, RabbitMQ, Payment Integrations]
+  - group: Quality & Delivery
+    items: [Unit Testing, Integration Testing, Git, GitHub, GitLab, Clean Code]
+  - group: Cloud & Practices
+    items: [AWS, Agile Methodologies, Remote Collaboration]
+  - group: AI-Assisted Engineering
+    items: [GitHub Copilot, Claude Code, Spec-Driven Development (SDD), Technical Specifications, AI-Assisted Root-Cause Analysis]
+languages:
+  - English (B2)
+  - Portuguese (Native)

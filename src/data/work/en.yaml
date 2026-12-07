@@ -1,0 +1,32 @@
+# Anonymous case studies (no company names). Revenue figures are generalized.
+items:
+  - title: Financial reconciliation at scale
+    problem: Recurring data discrepancy incidents in the back office of a high-volume credit card billing flow.
+    solution: Root-cause analysis and structural backend changes across reconciliation routines and partner processor integrations.
+    impact:
+      - 300K+ credit card invoices per month
+      - 100% of recurring discrepancy incidents eliminated
+      - 15 hours/week of operations work saved
+    stack: [Go, Node.js, Kafka, PostgreSQL]
+  - title: Zero Auth card verification
+    problem: Too many false negatives when verifying cards with payment partners.
+    solution: Built a Zero Auth feature with direct integrations to multiple payment partners.
+    impact:
+      - −50% card verification false negatives
+    stack: [Node.js, NestJS, TypeScript]
+  - title: Insurance quoting platform
+    problem: Quotes from several insurance partners took ~30s to come back.
+    solution: Core API built from scratch with asynchronous processing on RabbitMQ and 5 partner integrations.
+    impact:
+      - Quote latency 30s → 10s (−67%)
+      - ~50K quote requests per day
+      - Meaningful revenue within the first quarter after launch
+    stack: [Node.js, TypeScript, RabbitMQ, MySQL]
+  - title: Microcredit platform from scratch
+    problem: Credit evaluation ran on paper across 5 branches and took about a week.
+    solution: Cloud lending platform with mobile field workflows, a relational data model and automated financial calculations.
+    impact:
+      - R$ 10M+ in loans originated
+      - Approval time from one week to a few hours
+      - 100% of paper processes digitized
+    stack: [PHP, MySQL, REST APIs]

@@ -1,0 +1,61 @@
+# Source: EN CV. The insurance-partners bullet appears only under Stone 2021 (it was duplicated in the CV).
+items:
+  - company: Stone
+    role: Senior Software Engineer
+    start: 2023-11
+    bullets:
+      - Develop and maintain backend solutions in Banking Credit, following previous experience in Insurance, focusing on partner integrations, financial processing, system reliability, and scalability.
+      - Ensure accuracy and reliability across 300K+ credit card invoices processed monthly, maintaining payment flows, financial reconciliation routines, and partner processor integrations.
+      - Eliminated 100% of recurring Back Office data discrepancy incidents through root-cause analysis and structural backend improvements, saving the operations team 15 hours per week.
+      - Reduced post-deployment issues by 95% across a microservices architecture, increasing unit test coverage to over 90% and implementing integration tests for 70% of core use cases.
+      - Leverage GitHub Copilot and Claude Code with Spec-Driven Development (SDD) practices to streamline technical specifications, task planning, root-cause analysis, and troubleshooting.
+      - Have consistently delivered improvements to billing and payment systems through four organizational and team restructurings, adapting to evolving technical priorities.
+    stack: [Go, Node.js, Express.js, NestJS, TypeScript, Kafka, RabbitMQ, AWS SQS, AWS SNS, PostgreSQL, MySQL, Redis]
+  - company: Malga
+    role: Senior Backend Engineer
+    start: 2022-08
+    end: 2023-08
+    bullets:
+      - Reduced recurring product issues by 60% by identifying bottlenecks, resolving critical bugs, and optimizing API performance within the core product team.
+      - Increased split payment transaction usage by 30% by developing and scaling microservices using Node.js and TypeScript.
+      - Reduced false negatives in card verification by 50% by developing the Zero Auth feature and integrating directly with multiple payment partners.
+    stack: [Node.js, NestJS, TypeScript, Go, PostgreSQL, AWS SNS, Microservices, Jest]
+  - company: Scora
+    role: Senior Full Stack Engineer
+    start: 2022-01
+    end: 2022-06
+    bullets:
+      - Developed a serverless credit proposal platform using AWS Lambda, building Node.js APIs for credit simulations, proposal generation, and tracking, alongside a React client portal for document submission and real-time updates.
+      - Increased lead generation by 15% through self-service features and high-availability APIs supporting landing pages and dynamic credit proposals.
+      - Reduced credit proposal review and approval time by one week by developing a React Back Office application to streamline customer management and credit offer workflows.
+      - Contributed to the full development lifecycle, including MongoDB data modeling, API design, frontend integration, and serverless deployment on AWS Lambda.
+    stack: [Node.js, Express.js, React.js, TypeScript, MongoDB, AWS Lambda, Serverless, GitLab, Jest]
+  - company: Stone
+    role: Senior Backend Engineer
+    start: 2021-01
+    end: 2021-12
+    bullets:
+      - Developed the core backend API from scratch for a life insurance sales platform, implementing asynchronous processing with RabbitMQ and supporting BRL 1.4 million in revenue within the first three months after launch.
+      - Integrated 5 external insurance partners and reduced quote latency by 67% (from 30s to 10s), supporting approximately 50K daily quote requests.
+    stack: [Node.js, TypeScript, MySQL, MongoDB, GitLab, Microservices, Jest, RabbitMQ]
+  - company: GoBacklog
+    role: Senior Full Stack Engineer
+    start: 2019-01
+    end: 2020-12
+    bullets:
+      - Developed and maintained end-to-end web solutions for multiple clients in an outsourcing environment, delivering websites and web applications at a pace of approximately one project every 3–4 months.
+      - Expanded responsibilities from backend to full-stack development, building React.js interfaces integrated with Node.js APIs, MongoDB, and relational databases.
+      - Built an online platform for creating and administering exams for schools and public examinations, integrating a third-party API for backend functionality.
+      - Developed Back Office applications to manage business operations for a real estate agency and a construction company.
+      - Contributed to technical decisions, solution planning, and monthly requirement discussions with clients.
+    stack: [JavaScript, Node.js, Express.js, React.js, AWS, MongoDB, Relational Databases]
+  - company: Valor Direto
+    role: Backend Developer
+    start: 2013-02
+    end: 2019-01
+    bullets:
+      - Architected and developed a cloud-based microcredit and lending platform from scratch, enabling the origination and management of over R$ 10M in loans for small businesses and underserved entrepreneurs.
+      - Digitized 100% of manual, paper-based processes across 5 branches through mobile field workflows, reducing credit evaluation and approval time from one week to just a few hours.
+      - Designed the relational database architecture and developed 5 core modules - Entrepreneur Microcredit, Revolving Working Capital, Installment Productive Credit, Collections Management, and Active Debt Confession.
+      - Automated complex financial calculations, including add-on and deferred interest, loan amortization, late payment interest, penalties, and commissions.
+    stack: [PHP, Zend Framework, MySQL, jQuery, Twitter Bootstrap, REST APIs]

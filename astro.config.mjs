@@ -3,6 +3,7 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import expressiveCode from 'astro-expressive-code';
 import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
@@ -15,6 +16,17 @@ export default defineConfig({
 		routing: { prefixDefaultLocale: false },
 	},
 	integrations: [
+		// Must come before mdx() so code blocks in MDX are handled too.
+		expressiveCode({
+			themes: ['github-light', 'github-dark'],
+			useDarkModeMediaQuery: false,
+			themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
+			styleOverrides: {
+				borderRadius: '2px',
+				codeFontFamily: 'var(--font-mono)',
+				uiFontFamily: 'var(--font-sans)',
+			},
+		}),
 		mdx(),
 		sitemap({
 			i18n: {
@@ -26,17 +38,26 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.fontsource(),
-			name: 'Inter',
-			cssVariable: '--font-inter',
-			weights: ['400 700'],
+			name: 'Fraunces',
+			cssVariable: '--font-fraunces',
+			weights: ['500', '600'],
 			styles: ['normal'],
+			subsets: ['latin'],
+			fallbacks: ['serif'],
+		},
+		{
+			provider: fontProviders.fontsource(),
+			name: 'IBM Plex Sans',
+			cssVariable: '--font-plex-sans',
+			weights: ['400', '600'],
+			styles: ['normal', 'italic'],
 			subsets: ['latin'],
 			fallbacks: ['sans-serif'],
 		},
 		{
 			provider: fontProviders.fontsource(),
-			name: 'JetBrains Mono',
-			cssVariable: '--font-jetbrains-mono',
+			name: 'IBM Plex Mono',
+			cssVariable: '--font-plex-mono',
 			weights: ['400', '500'],
 			styles: ['normal'],
 			subsets: ['latin'],

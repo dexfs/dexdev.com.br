@@ -9,19 +9,23 @@ interface Props {
 	description: string;
 	lang: Lang;
 	alternates?: Partial<Record<Lang, string>>;
+	ogImage?: string;
+	type?: 'website' | 'article';
+	/** Wraps content in the default narrow column; pages with full-width sections opt out. */
+	contained?: boolean;
 }
 
-const { title, description, lang, alternates } = Astro.props;
+const { title, description, lang, alternates, ogImage, type, contained = true } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={htmlLang[lang]}>
 	<head>
-		<BaseHead title={title} description={description} lang={lang} alternates={alternates} />
+		<BaseHead title={title} description={description} lang={lang} alternates={alternates} ogImage={ogImage} type={type} />
 	</head>
-	<body class="font-sans antialiased">
+	<body class="bg-paper font-sans text-ink antialiased">
 		<Header lang={lang} alternates={alternates} />
-		<main class="mx-auto w-full max-w-3xl px-4 py-12">
+		<main id="content" class:list={[contained && 'mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 sm:py-20']}>
 			<slot />
 		</main>
 		<Footer lang={lang} />

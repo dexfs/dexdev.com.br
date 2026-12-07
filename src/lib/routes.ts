@@ -2,7 +2,15 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import type { Lang } from '../i18n/ui';
 import { localizePath, useTranslations } from '../i18n/utils';
-import { getPosts, postSlug } from './posts';
+import { getPosts, getTags, postSlug } from './posts';
+
+/** getStaticPaths body shared by /tags/[tag] and /pt/tags/[tag]. */
+export async function tagPaths(lang: Lang) {
+	return (await getTags(lang)).map(({ slug, name, entries }) => ({
+		params: { tag: slug },
+		props: { name, entries },
+	}));
+}
 
 /** getStaticPaths body shared by /blog/[...slug] and /pt/blog/[...slug]. */
 export async function postPaths(lang: Lang) {

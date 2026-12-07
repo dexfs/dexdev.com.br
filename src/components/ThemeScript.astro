@@ -1,0 +1,11 @@
+<!-- Runs before first paint so the stored or system theme applies without a flash. -->
+<script is:inline>
+	(() => {
+		let stored = null;
+		try {
+			stored = localStorage.getItem('theme');
+		} catch {}
+		const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		document.documentElement.dataset.theme = stored === 'dark' || stored === 'light' ? stored : system;
+	})();
+</script>

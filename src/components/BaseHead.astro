@@ -1,8 +1,10 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { Font } from 'astro:assets';
 import { htmlLang, type Lang } from '../i18n/ui';
 import { localizePath } from '../i18n/utils';
+import ThemeScript from './ThemeScript.astro';
 
 interface Props {
 	title: string;
@@ -10,22 +12,29 @@ interface Props {
 	lang: Lang;
 	/** Absolute paths of this page in each language it exists in. */
 	alternates?: Partial<Record<Lang, string>>;
+	/** Path of the Open Graph image; defaults to the site card for `lang`. */
+	ogImage?: string;
+	type?: 'website' | 'article';
 }
 
-const { title, description, lang, alternates = {} } = Astro.props;
+const { title, description, lang, alternates = {}, ogImage = `/og/site-${lang}.png`, type = 'website' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site);
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<ThemeScript />
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121412" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" href="/favicon.ico" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={title} href={new URL(localizePath(lang, 'rss.xml'), Astro.site)} />
 <meta name="generator" content={Astro.generator} />
 
-<Font cssVariable="--font-inter" preload />
-<Font cssVariable="--font-jetbrains-mono" />
+<Font cssVariable="--font-plex-sans" preload={[{ weight: '400', style: 'normal' }]} />
+<Font cssVariable="--font-fraunces" preload={[{ weight: '600' }]} />
+<Font cssVariable="--font-plex-mono" />
 
 <link rel="canonical" href={canonicalURL} />
 {
@@ -37,10 +46,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 <title>{title}</title>
 <meta name="description" content={description} />
+<meta name="author" content="André Ferreira Santos" />
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="André Santos" />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageURL} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:locale" content={htmlLang[lang].replace('-', '_')} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={ogImageURL} />
+
+<Analytics />

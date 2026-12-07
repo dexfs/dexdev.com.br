@@ -1,0 +1,27 @@
+---
+import PostList from '../components/PostList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/ui';
+import { localizePath, useTranslations } from '../i18n/utils';
+import type { ListingEntry } from '../lib/posts';
+
+interface Props {
+	lang: Lang;
+	name: string;
+	entries: ListingEntry[];
+}
+
+const { lang, name, entries } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={`#${name} · ${t('site.title')}`} description={`${t('tags.title')} #${name} · ${t('blog.description')}`} lang={lang}>
+	<p class="section-label">{t('tags.title')}</p>
+	<h1 class="mt-3 font-display text-5xl font-semibold tracking-tight">#{name}</h1>
+	<div class="mt-12">
+		<PostList lang={lang} entries={entries} />
+	</div>
+	<a href={localizePath(lang, 'blog')} class="mt-8 inline-block font-mono text-sm text-accent-ink hover:underline">
+		← {t('tags.all')}
+	</a>
+</BaseLayout>

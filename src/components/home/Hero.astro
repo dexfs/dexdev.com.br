@@ -1,0 +1,43 @@
+---
+import { LINKEDIN_URL } from '../../consts';
+import type { Lang } from '../../i18n/ui';
+import { localizePath, useTranslations } from '../../i18n/utils';
+import type { getProfile } from '../../lib/data';
+
+interface Props {
+	lang: Lang;
+	profile: Awaited<ReturnType<typeof getProfile>>;
+}
+
+const { lang, profile } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="ledger-lines relative border-b border-rule">
+	<div class="mx-auto w-full max-w-5xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28">
+		<p class="reveal section-label" style="--i:0">{profile.title}</p>
+		<h1
+			class="reveal mt-5 font-display text-5xl leading-[0.95] font-semibold tracking-tight text-balance sm:text-7xl"
+			style="--i:1"
+		>
+			{profile.name}
+		</h1>
+		<p class="reveal mt-8 max-w-2xl text-lg leading-relaxed text-pretty text-ink-muted sm:text-xl" style="--i:2">
+			{profile.headline}
+		</p>
+		<div class="reveal mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-sm" style="--i:3">
+			<a
+				href={LINKEDIN_URL}
+				rel="me noopener"
+				target="_blank"
+				class="inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-2.5 font-medium text-paper transition-colors hover:bg-accent-ink"
+			>
+				{t('hero.cta')}
+				<span aria-hidden="true">↗</span>
+			</a>
+			<a href={localizePath(lang, 'blog')} class="text-ink underline decoration-rule-strong hover:decoration-accent">
+				{t('hero.writing')} →
+			</a>
+		</div>
+	</div>
+</section>

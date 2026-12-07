@@ -1,0 +1,46 @@
+# Fonte: CV PT-BR. Hero e resumo literais; sem telefone, e-mail ou cidade.
+name: André Ferreira Santos
+title: Senior Software Engineer (Go, Node.js, React.js)
+headline: >-
+  Engenheiro de Software Sênior com mais de 10 anos de experiência, especializado em desenvolvimento
+  backend e sistemas escaláveis utilizando Go, Node.js, NestJS, TypeScript, Redis, Kafka e AWS.
+summary:
+  - >-
+    Engenheiro de Software Sênior com mais de 10 anos de experiência, especializado em
+    desenvolvimento backend e sistemas escaláveis utilizando Go, Node.js, NestJS, TypeScript, Redis,
+    Kafka e AWS. Sólida experiência em desenvolvimento full stack, incluindo React.js.
+  - >-
+    Experiência no desenvolvimento de plataformas de pagamento confiáveis, sistemas de conciliação
+    financeira e microsserviços orientados a eventos. Histórico comprovado de melhorias em
+    desempenho e confiabilidade de sistemas, incluindo o processamento de mais de 300 mil faturas de
+    cartão de crédito por mês, redução de 60% nos problemas recorrentes em produção e diminuição de
+    50% nas falsas negativas durante a verificação de cartões.
+  - >-
+    Engenheiro com visão de produto, focado em qualidade de software, impacto no negócio e melhoria
+    contínua, utilizando ferramentas de inteligência artificial generativa para otimizar fluxos de
+    desenvolvimento e resolução de problemas.
+impact:
+  - value: 10+
+    label: anos construindo sistemas backend e full stack
+  - value: 300 mil+
+    label: faturas de cartão de crédito processadas por mês
+  - value: −60%
+    label: problemas recorrentes em produção
+  - value: −50%
+    label: falsas negativas na verificação de cartões
+skills:
+  - group: Linguagens e Frameworks
+    items: [Go, JavaScript, TypeScript, Node.js, NestJS, React.js]
+  - group: Bancos de Dados
+    items: [PostgreSQL, MySQL, MongoDB, Redis]
+  - group: Arquitetura e Integração
+    items: [Microsserviços, Monólitos, APIs REST, Arquitetura Orientada a Eventos, Kafka, RabbitMQ, Integrações de Pagamento]
+  - group: Qualidade e Entrega
+    items: [Testes Unitários, Testes de Integração, Git, GitHub, GitLab, Clean Code]
+  - group: Cloud e Metodologias
+    items: [AWS, Metodologias Ágeis, Colaboração Remota]
+  - group: Engenharia Assistida por IA
+    items: [GitHub Copilot, Claude Code, Desenvolvimento Orientado a Especificações (SDD), Especificações Técnicas, Análise de Causa Raiz Assistida por IA]
+languages:
+  - Inglês (B2)
+  - Português (Nativo)

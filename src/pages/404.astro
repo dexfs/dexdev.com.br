@@ -7,8 +7,12 @@ const en = useTranslations('en');
 const pt = useTranslations('pt');
 ---
 
-<BaseLayout title={en('notFound.title')} description={en('notFound.title')} lang="en">
-	<h1 class="text-3xl font-bold">404</h1>
-	<p class="mt-4">{en('notFound.title')} · <a href={localizePath('en')}>{en('notFound.back')}</a></p>
-	<p class="mt-2" lang="pt-BR">{pt('notFound.title')} · <a href={localizePath('pt')}>{pt('notFound.back')}</a></p>
+<BaseLayout title={`404 · ${en('notFound.title')}`} description={en('notFound.title')} lang="en">
+	<p class="figure text-sm text-accent">404</p>
+	<h1 class="mt-3 font-display text-5xl font-semibold tracking-tight">{en('notFound.title')}</h1>
+	<p class="mt-2 font-display text-2xl text-ink-muted" lang="pt-BR">{pt('notFound.title')}</p>
+	<div class="mt-10 flex gap-6 font-mono text-sm">
+		<a href={localizePath('en')} class="text-accent-ink hover:underline">← {en('notFound.back')}</a>
+		<a href={localizePath('pt')} class="text-accent-ink hover:underline" lang="pt-BR">← {pt('notFound.back')}</a>
+	</div>
 </BaseLayout>

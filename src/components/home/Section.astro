@@ -1,0 +1,20 @@
+---
+interface Props {
+	id: string;
+	/** Running number shown next to the label, like a ledger line. */
+	index: string;
+	label: string;
+}
+
+const { id, index, label } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-20 border-b border-rule">
+	<div class="mx-auto grid w-full max-w-5xl gap-8 px-4 py-16 sm:px-6 sm:py-20 md:grid-cols-[11rem_1fr] md:gap-12">
+		<h2 class="section-label flex items-baseline gap-3 md:sticky md:top-8 md:self-start">
+			<span class="figure text-accent">{index}</span>
+			{label}
+		</h2>
+		<div><slot /></div>
+	</div>
+</section>

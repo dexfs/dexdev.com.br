@@ -1,0 +1,32 @@
+# Estudos de caso anônimos (sem nome de empresa). Valores de faturamento generalizados.
+items:
+  - title: Conciliação financeira em escala
+    problem: Incidentes recorrentes de divergência de dados no back office de um fluxo de faturas de cartão de alto volume.
+    solution: Análise de causa raiz e mudanças estruturais no backend das rotinas de conciliação e das integrações com processadores parceiros.
+    impact:
+      - Mais de 300 mil faturas de cartão por mês
+      - 100% dos incidentes recorrentes de divergência eliminados
+      - 15 horas semanais de operação economizadas
+    stack: [Go, Node.js, Kafka, PostgreSQL]
+  - title: Verificação de cartões com Zero Auth
+    problem: Muitas falsas negativas na verificação de cartões junto aos parceiros de pagamento.
+    solution: Funcionalidade Zero Auth com integração direta a múltiplos parceiros de pagamento.
+    impact:
+      - −50% de falsas negativas na verificação de cartões
+    stack: [Node.js, NestJS, TypeScript]
+  - title: Plataforma de cotação de seguros
+    problem: Cotações com vários parceiros de seguros levavam cerca de 30s para responder.
+    solution: API principal construída do zero, com processamento assíncrono em RabbitMQ e 5 integrações com parceiros.
+    impact:
+      - Latência das cotações de 30s para 10s (−67%)
+      - Cerca de 50 mil cotações por dia
+      - Receita relevante já no primeiro trimestre após o lançamento
+    stack: [Node.js, TypeScript, RabbitMQ, MySQL]
+  - title: Plataforma de microcrédito do zero
+    problem: A análise de crédito era feita em papel em 5 unidades e levava cerca de uma semana.
+    solution: Plataforma de crédito em nuvem com fluxos móveis em campo, modelo de dados relacional e cálculos financeiros automatizados.
+    impact:
+      - Mais de R$ 10 milhões em crédito concedido
+      - Aprovação de uma semana para poucas horas
+      - 100% dos processos em papel digitalizados
+    stack: [PHP, MySQL, REST APIs]

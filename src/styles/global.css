@@ -1,7 +1,179 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-/* Placeholder tokens; the visual identity is defined in phase 3. */
-@theme {
-	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-	--font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+/* Theme is driven by [data-theme] on <html>, set before paint by ThemeScript. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Ledger palette: warm paper, dark ink, accounting green.
+ * Components use the semantic tokens below, never raw colors.
+ */
+:root {
+	--paper: #f6f3ec;
+	--paper-raised: #fbf9f4;
+	--ink: #1b1d1a;
+	--ink-muted: #5c5f57;
+	--rule: #d9d3c4;
+	--rule-strong: #b9b09b;
+	--accent: #0d6b4b;
+	--accent-ink: #0a5139;
+	--accent-wash: #e3eee6;
+	color-scheme: light;
+}
+
+[data-theme="dark"] {
+	--paper: #121412;
+	--paper-raised: #191c19;
+	--ink: #ebe7dc;
+	--ink-muted: #9fa196;
+	--rule: #2c302b;
+	--rule-strong: #454a43;
+	--accent: #4cc38a;
+	--accent-ink: #7ad7a8;
+	--accent-wash: #16261d;
+	color-scheme: dark;
+}
+
+@theme inline {
+	--color-paper: var(--paper);
+	--color-paper-raised: var(--paper-raised);
+	--color-ink: var(--ink);
+	--color-ink-muted: var(--ink-muted);
+	--color-rule: var(--rule);
+	--color-rule-strong: var(--rule-strong);
+	--color-accent: var(--accent);
+	--color-accent-ink: var(--accent-ink);
+	--color-accent-wash: var(--accent-wash);
+
+	--font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+	--font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+	--font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+	html {
+		background: var(--paper);
+		color: var(--ink);
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		min-height: 100dvh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	::selection {
+		background: var(--accent);
+		color: var(--paper);
+	}
+
+	a {
+		text-underline-offset: 0.2em;
+		text-decoration-thickness: 1px;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+}
+
+@layer components {
+	/* Faint ruled-paper lines behind the hero. */
+	.ledger-lines {
+		background-image: repeating-linear-gradient(
+			to bottom,
+			transparent 0,
+			transparent calc(2rem - 1px),
+			color-mix(in srgb, var(--rule) 60%, transparent) calc(2rem - 1px),
+			color-mix(in srgb, var(--rule) 60%, transparent) 2rem
+		);
+	}
+
+	/* Dotted leader between a label and a figure, as on a statement. */
+	.leader {
+		flex: 1;
+		min-width: 1.5rem;
+		border-bottom: 1px dotted var(--rule-strong);
+		transform: translateY(-0.3em);
+	}
+
+	.figure {
+		font-family: var(--font-mono);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.section-label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-muted);
+	}
+
+	.chip {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1;
+		padding: 0.35rem 0.5rem;
+		border: 1px solid var(--rule);
+		border-radius: 2px;
+		color: var(--ink-muted);
+		white-space: nowrap;
+	}
+}
+
+/* Staggered entrance; elements opt in with .reveal and --i. */
+@media (prefers-reduced-motion: no-preference) {
+	.reveal {
+		animation: reveal 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+		animation-delay: calc(var(--i, 0) * 80ms);
+	}
+
+	@keyframes reveal {
+		from {
+			opacity: 0;
+			transform: translateY(0.75rem);
+		}
+	}
+}
+
+/* Long-form text in posts. */
+.prose-ledger {
+	--tw-prose-body: var(--ink);
+	--tw-prose-headings: var(--ink);
+	--tw-prose-lead: var(--ink-muted);
+	--tw-prose-links: var(--accent-ink);
+	--tw-prose-bold: var(--ink);
+	--tw-prose-counters: var(--ink-muted);
+	--tw-prose-bullets: var(--rule-strong);
+	--tw-prose-hr: var(--rule);
+	--tw-prose-quotes: var(--ink);
+	--tw-prose-quote-borders: var(--accent);
+	--tw-prose-captions: var(--ink-muted);
+	--tw-prose-code: var(--ink);
+	--tw-prose-th-borders: var(--rule-strong);
+	--tw-prose-td-borders: var(--rule);
+}
+
+.prose-ledger :where(h2, h3, h4):not(:where(.not-prose *)) {
+	font-family: var(--font-display);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.prose-ledger :where(code):not(:where(pre code, .expressive-code *)) {
+	font-family: var(--font-mono);
+	font-size: 0.875em;
+	font-weight: 500;
+	background: var(--accent-wash);
+	padding: 0.1em 0.35em;
+	border-radius: 2px;
+}
+
+.prose-ledger :where(code):not(:where(pre code))::before,
+.prose-ledger :where(code):not(:where(pre code))::after {
+	content: none;
 }

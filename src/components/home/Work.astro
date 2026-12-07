@@ -1,0 +1,59 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { localizePath, useTranslations } from '../../i18n/utils';
+import type { getWork } from '../../lib/data';
+
+interface Props {
+	lang: Lang;
+	items: Awaited<ReturnType<typeof getWork>>;
+}
+
+const { lang, items } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ol class="grid gap-px overflow-hidden rounded-sm border border-rule bg-rule sm:grid-cols-2">
+	{
+		items.map((item, i) => (
+			<li class="flex flex-col gap-5 bg-paper-raised p-6 sm:p-7">
+				<div class="flex items-baseline justify-between gap-4">
+					<h3 class="font-display text-xl leading-snug font-semibold text-balance">{item.title}</h3>
+					<span class="figure text-xs text-ink-muted">{String(i + 1).padStart(2, '0')}</span>
+				</div>
+				<dl class="space-y-3 text-[0.9375rem] leading-relaxed">
+					<div>
+						<dt class="section-label">{t('work.problem')}</dt>
+						<dd class="mt-1 text-ink-muted">{item.problem}</dd>
+					</div>
+					<div>
+						<dt class="section-label">{t('work.solution')}</dt>
+						<dd class="mt-1 text-ink-muted">{item.solution}</dd>
+					</div>
+				</dl>
+				<div class="mt-auto border-t border-dashed border-rule-strong pt-4">
+					<p class="section-label">{t('work.impact')}</p>
+					<ul class="mt-2 space-y-1.5">
+						{item.impact.map((line) => (
+							<li class="flex gap-2 text-[0.9375rem]">
+								<span class="text-accent" aria-hidden="true">
+									+
+								</span>
+								{line}
+							</li>
+						))}
+					</ul>
+				</div>
+				<ul class="flex flex-wrap gap-1.5">
+					{item.stack.map((s) => (
+						<li class="chip">{s}</li>
+					))}
+				</ul>
+				{item.post && (
+					<a href={localizePath(lang, `blog/${item.post}`)} class="font-mono text-sm text-accent-ink hover:underline">
+						{t('work.readMore')} →
+					</a>
+				)}
+			</li>
+		))
+	}
+</ol>

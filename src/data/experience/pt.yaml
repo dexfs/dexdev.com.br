@@ -1,0 +1,61 @@
+# Fonte: CV PT-BR. O bullet dos parceiros de seguros fica só em Stone 2021 (estava duplicado no CV).
+items:
+  - company: Stone
+    role: Senior Software Engineer
+    start: 2023-11
+    bullets:
+      - Desenvolvo e mantenho soluções backend na área de Crédito Bancário, após experiência anterior no setor de Seguros, com foco em integrações com parceiros, processamento financeiro, confiabilidade e escalabilidade dos sistemas.
+      - Garanto precisão e confiabilidade no processamento de mais de 300 mil faturas de cartão de crédito por mês, mantendo fluxos de pagamento, rotinas de conciliação financeira e integrações com processadores parceiros.
+      - Eliminei 100% dos incidentes recorrentes de divergência de dados no Back Office por meio de análise de causa raiz e melhorias estruturais no backend, economizando 15 horas semanais de trabalho da equipe de operações.
+      - Reduzi em 95% os problemas pós-implantação em uma arquitetura de microsserviços, ampliando a cobertura de testes unitários para mais de 90% e implementando testes de integração em 70% dos principais casos de uso.
+      - Utilizo GitHub Copilot e Claude Code com práticas de desenvolvimento orientado a especificações (SDD) para otimizar a elaboração de especificações técnicas, o planejamento de tarefas, a análise de causa raiz e a investigação de problemas.
+      - Mantenho entregas e melhorias contínuas nos sistemas de faturamento e pagamento ao longo de quatro reestruturações organizacionais e de equipes, adaptando-me às mudanças de prioridades técnicas.
+    stack: [Go, Node.js, Express.js, NestJS, TypeScript, Kafka, RabbitMQ, AWS SQS, AWS SNS, PostgreSQL, MySQL, Redis]
+  - company: Malga
+    role: Senior Backend Engineer
+    start: 2022-08
+    end: 2023-08
+    bullets:
+      - Reduzi em 60% os problemas recorrentes do produto por meio da identificação de gargalos, correção de bugs críticos e otimização do desempenho das APIs na equipe responsável pelo produto principal.
+      - Aumentei em 30% a utilização de transações com pagamento dividido (split payment), desenvolvendo e escalando microsserviços utilizando Node.js e TypeScript.
+      - Reduzi em 50% as falsas negativas na verificação de cartões por meio do desenvolvimento da funcionalidade Zero Auth e da integração direta com múltiplos parceiros de pagamento.
+    stack: [Node.js, NestJS, TypeScript, Go, PostgreSQL, AWS SNS, Microservices, Jest]
+  - company: Scora
+    role: Senior Full Stack Engineer
+    start: 2022-01
+    end: 2022-06
+    bullets:
+      - Desenvolvi uma plataforma serverless de propostas de crédito utilizando AWS Lambda, criando APIs em Node.js para simulação, geração e acompanhamento de propostas, além de um portal em React para envio de documentos e atualizações em tempo real.
+      - Aumentei em 15% a geração de leads por meio de funcionalidades de autoatendimento e APIs de alta disponibilidade, utilizadas em landing pages e propostas de crédito dinâmicas.
+      - Reduzi em uma semana o tempo de análise e aprovação de propostas de crédito por meio do desenvolvimento de uma aplicação Back Office em React, otimizando a gestão de clientes e os fluxos de ofertas de crédito.
+      - Participei de todo o ciclo de desenvolvimento, incluindo modelagem de dados em MongoDB, design de APIs, integração frontend e implantação de soluções serverless na AWS Lambda.
+    stack: [Node.js, Express.js, React.js, TypeScript, MongoDB, AWS Lambda, Serverless, GitLab, Jest]
+  - company: Stone
+    role: Senior Backend Engineer
+    start: 2021-01
+    end: 2021-12
+    bullets:
+      - Desenvolvi do zero a API backend principal de uma plataforma de venda de seguros de vida, implementando processamento assíncrono com RabbitMQ e contribuindo para um faturamento de R$ 1,4 milhão nos três primeiros meses após o lançamento.
+      - Integrei 5 parceiros externos de seguros e reduzi em 67% a latência das cotações (de 30s para 10s), suportando aproximadamente 50 mil solicitações diárias.
+    stack: [Node.js, TypeScript, MySQL, MongoDB, GitLab, Microservices, Jest, RabbitMQ]
+  - company: GoBacklog
+    role: Senior Full Stack Engineer
+    start: 2019-01
+    end: 2020-12
+    bullets:
+      - Desenvolvi e mantive soluções web completas para diferentes clientes em um ambiente de outsourcing, entregando sites e aplicações web em um ritmo de aproximadamente um projeto a cada 3 ou 4 meses.
+      - Ampliei minha atuação de backend para desenvolvimento full stack, criando interfaces em React.js integradas a APIs em Node.js, MongoDB e bancos de dados relacionais.
+      - Desenvolvi uma plataforma online para criação e aplicação de provas escolares e concursos públicos, integrando uma API de terceiros para as funcionalidades de backend.
+      - Desenvolvi aplicações Back Office para gerenciar processos operacionais de uma imobiliária e de uma construtora.
+      - Participei de decisões técnicas, planejamento de soluções e reuniões mensais de levantamento de requisitos com clientes.
+    stack: [JavaScript, Node.js, Express.js, React.js, AWS, MongoDB, Relational Databases]
+  - company: Valor Direto
+    role: Backend Developer
+    start: 2013-02
+    end: 2019-01
+    bullets:
+      - Arquitetei e desenvolvi do zero uma plataforma de microcrédito e empréstimos em nuvem, permitindo a concessão e gestão de mais de R$ 10 milhões em crédito para pequenas empresas e empreendedores com acesso limitado a serviços financeiros.
+      - Digitalizei 100% dos processos manuais e baseados em papel em 5 unidades, implementando fluxos de trabalho móveis para operações em campo e reduzindo o tempo de análise e aprovação de crédito de uma semana para poucas horas.
+      - Projetei a arquitetura do banco de dados relacional e desenvolvi 5 módulos principais - Microcrédito Empreendedor, Capital de Giro Rotativo, Crédito Produtivo Parcelado, Gestão de Cobranças e Confissão de Dívida Ativa.
+      - Automatizei cálculos financeiros complexos, incluindo juros antecipados e diferidos, amortização de empréstimos, juros por atraso, multas e comissões.
+    stack: [PHP, Zend Framework, MySQL, jQuery, Twitter Bootstrap, REST APIs]

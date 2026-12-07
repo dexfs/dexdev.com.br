@@ -1,0 +1,22 @@
+---
+import type { getProfile } from '../../lib/data';
+
+interface Props {
+	items: Awaited<ReturnType<typeof getProfile>>['impact'];
+}
+
+const { items } = Astro.props;
+---
+
+<!-- Rendered as a statement: label, dotted leader, right-aligned figure. -->
+<dl class="divide-y divide-rule border-y border-rule-strong">
+	{
+		items.map(({ value, label }) => (
+			<div class="flex items-baseline gap-3 py-4">
+				<dt class="text-ink-muted first-letter:uppercase">{label}</dt>
+				<span class="leader" aria-hidden="true" />
+				<dd class="figure text-2xl font-medium text-ink sm:text-3xl">{value}</dd>
+			</div>
+		))
+	}
+</dl>

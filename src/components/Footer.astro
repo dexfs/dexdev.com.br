@@ -11,8 +11,14 @@ const { lang } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="mx-auto flex w-full max-w-3xl gap-4 px-4 py-8 font-mono text-xs">
-	<span>© {year} André Santos</span>
-	<a href={LINKEDIN_URL} rel="me noopener" target="_blank">LinkedIn</a>
-	<a href={localizePath(lang, 'rss.xml')}>RSS</a>
+<footer class="mt-auto border-t border-rule">
+	<div
+		class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-8 font-mono text-xs text-ink-muted sm:px-6"
+	>
+		<span>© {year} André Ferreira Santos</span>
+		<div class="flex gap-5">
+			<a href={LINKEDIN_URL} rel="me noopener" target="_blank" class="hover:text-ink">LinkedIn</a>
+			<a href={localizePath(lang, 'rss.xml')} class="hover:text-ink">RSS</a>
+		</div>
+	</div>
 </footer>

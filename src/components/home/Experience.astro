@@ -1,0 +1,55 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import type { getExperience } from '../../lib/data';
+
+interface Props {
+	lang: Lang;
+	items: Awaited<ReturnType<typeof getExperience>>;
+}
+
+const { lang, items } = Astro.props;
+const t = useTranslations(lang);
+
+const period = (ym: string) => {
+	const [y, m] = ym.split('-').map(Number);
+	return new Date(y, m - 1).toLocaleDateString(lang === 'pt' ? 'pt-BR' : 'en-US', { month: 'short', year: 'numeric' });
+};
+---
+
+<ol class="border-t border-rule-strong">
+	{
+		items.map((job) => (
+			<li class="grid gap-x-8 gap-y-1 border-b border-rule py-5 sm:grid-cols-[10rem_1fr]">
+				<p class="figure pt-0.5 text-xs text-ink-muted">
+					<time datetime={job.start}>{period(job.start)}</time>
+					{' – '}
+					{job.end ? <time datetime={job.end}>{period(job.end)}</time> : <span class="text-accent">{t('experience.present')}</span>}
+				</p>
+				<div>
+					<h3 class="font-medium">
+						{job.role} <span class="text-ink-muted">· {job.company}</span>
+					</h3>
+					<details class="group mt-2">
+						<summary class="cursor-pointer list-none font-mono text-xs text-ink-muted transition-colors select-none hover:text-ink [&::-webkit-details-marker]:hidden">
+							<span class="inline-block transition-transform group-open:rotate-90" aria-hidden="true">
+								›
+							</span>{' '}
+							{t('experience.details')}
+						</summary>
+						<ul class="mt-3 space-y-2 text-[0.9375rem] leading-relaxed text-ink-muted">
+							{job.bullets.map((b) => (
+								<li class="relative pl-4 before:absolute before:left-0 before:text-rule-strong before:content-['–']">{b}</li>
+							))}
+						</ul>
+						<ul class="mt-4 flex flex-wrap gap-1.5">
+							{job.stack.map((s) => (
+								<li class="chip">{s}</li>
+							))}
+						</ul>
+					</details>
+				</div>
+			</li>
+		))
+	}
+</ol>

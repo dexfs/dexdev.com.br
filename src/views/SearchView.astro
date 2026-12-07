@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/ui';
+import { localizePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+	title={`${t('search.title')} · ${t('site.title')}`}
+	description={t('search.description')}
+	lang={lang}
+	alternates={{ en: localizePath('en', 'search'), pt: localizePath('pt', 'search') }}
+>
+	<h1 class="font-display text-5xl font-semibold tracking-tight">{t('search.title')}</h1>
+	<!-- The Pagefind index only exists after `pnpm build`; in dev this stays empty. -->
+	<div id="search" class="pagefind-ledger mt-10"></div>
+	<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+	<script is:inline src="/pagefind/pagefind-ui.js"></script>
+	<script is:inline>
+		// Pagefind picks the index matching <html lang>, so each language searches its own posts.
+		window.addEventListener('DOMContentLoaded', () => {
+			if (window.PagefindUI) new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+		});
+	</script>
+</BaseLayout>
+
+<style is:global>
+	.pagefind-ledger {
+		--pagefind-ui-primary: var(--accent);
+		--pagefind-ui-text: var(--ink);
+		--pagefind-ui-background: var(--paper-raised);
+		--pagefind-ui-border: var(--rule-strong);
+		--pagefind-ui-tag: var(--accent-wash);
+		--pagefind-ui-border-width: 1px;
+		--pagefind-ui-border-radius: 2px;
+		--pagefind-ui-font: var(--font-sans);
+	}
+</style>

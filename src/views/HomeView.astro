@@ -1,8 +1,16 @@
 ---
+import PostList from '../components/PostList.astro';
+import Experience from '../components/home/Experience.astro';
+import Hero from '../components/home/Hero.astro';
+import Impact from '../components/home/Impact.astro';
+import Section from '../components/home/Section.astro';
+import Skills from '../components/home/Skills.astro';
+import Work from '../components/home/Work.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Lang } from '../i18n/ui';
-import { formatDate, localizePath, useTranslations } from '../i18n/utils';
-import { getPosts, postSlug } from '../lib/posts';
+import { localizePath, useTranslations } from '../i18n/utils';
+import { getExperience, getProfile, getWork } from '../lib/data';
+import { getListing } from '../lib/posts';
 
 interface Props {
 	lang: Lang;
@@ -10,33 +18,44 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const latest = (await getPosts(lang)).slice(0, 3);
+const [profile, work, experience, listing] = await Promise.all([
+	getProfile(lang),
+	getWork(lang),
+	getExperience(lang),
+	getListing(lang),
+]);
+const latest = listing.slice(0, 3);
 ---
 
-<!-- Placeholder home: real sections (hero, impact, work, experience) arrive in phases 2–3. -->
 <BaseLayout
-	title={t('site.title')}
+	title={`${profile.name} · ${profile.title}`}
 	description={t('site.description')}
 	lang={lang}
 	alternates={{ en: localizePath('en'), pt: localizePath('pt') }}
+	contained={false}
 >
-	<h1 class="text-3xl font-bold">André Ferreira Santos</h1>
-	<p class="mt-2">Senior Software Engineer (Go, Node.js, React.js)</p>
+	<Hero lang={lang} profile={profile} />
 
-	<section class="mt-12">
-		<h2 class="text-xl font-semibold">{t('nav.blog')}</h2>
-		{latest.length === 0 && <p class="mt-4">{t('blog.empty')}</p>}
-		<ul class="mt-4 space-y-2">
-			{
-				latest.map((post) => (
-					<li>
-						<a href={localizePath(lang, `blog/${postSlug(post)}`)}>{post.data.title}</a>
-						<time class="ml-2 font-mono text-xs" datetime={post.data.pubDate.toISOString()}>
-							{formatDate(post.data.pubDate, lang)}
-						</time>
-					</li>
-				))
-			}
-		</ul>
-	</section>
+	<Section id="impact" index="01" label={t('impact.title')}>
+		<Impact items={profile.impact} />
+	</Section>
+
+	<Section id="work" index="02" label={t('work.title')}>
+		<Work lang={lang} items={work} />
+	</Section>
+
+	<Section id="experience" index="03" label={t('experience.title')}>
+		<Experience lang={lang} items={experience} />
+	</Section>
+
+	<Section id="skills" index="04" label={t('skills.title')}>
+		<Skills lang={lang} skills={profile.skills} languages={profile.languages} />
+	</Section>
+
+	<Section id="writing" index="05" label={t('latest.title')}>
+		{latest.length > 0 ? <PostList lang={lang} entries={latest} /> : <p class="text-ink-muted">{t('blog.empty')}</p>}
+		<a href={localizePath(lang, 'blog')} class="mt-6 inline-block font-mono text-sm text-accent-ink hover:underline">
+			{t('latest.all')} →
+		</a>
+	</Section>
 </BaseLayout>

@@ -1,0 +1,43 @@
+---
+import type { Lang } from '../i18n/ui';
+import { formatDate, localizePath, useTranslations } from '../i18n/utils';
+import { postLang, postSlug, type Post } from '../lib/posts';
+
+interface Props {
+	lang: Lang;
+	entries: { post: Post; foreign: boolean }[];
+}
+
+const { lang, entries } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ol class="border-t border-rule-strong">
+	{
+		entries.map(({ post, foreign }) => (
+			<li class="border-b border-rule">
+				<a
+					href={localizePath(postLang(post), `blog/${postSlug(post)}`)}
+					class="group grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[8rem_1fr]"
+				>
+					<time class="figure pt-1 text-xs text-ink-muted" datetime={post.data.pubDate.toISOString()}>
+						{formatDate(post.data.pubDate, lang)}
+					</time>
+					<span>
+						<span
+							class="font-display text-lg leading-snug font-semibold transition-colors group-hover:text-accent-ink"
+							lang={foreign ? postLang(post) : undefined}
+						>
+							{post.data.title}
+						</span>
+						{foreign && <span class="ml-2 chip align-middle">{t('blog.otherLang')}</span>}
+						{post.data.draft && <span class="ml-2 chip align-middle text-accent">draft</span>}
+						<span class="mt-1 block text-[0.9375rem] text-ink-muted" lang={foreign ? postLang(post) : undefined}>
+							{post.data.description}
+						</span>
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ol>

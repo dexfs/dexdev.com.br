@@ -72,10 +72,10 @@ Na listagem de PT, os posts sem versão PT aparecem com o selo "(em inglês)", e
     ├── content/blog/
     │   ├── en/<slug>/index.mdx
     │   └── pt/<slug>/index.mdx
-    ├── data/
-    │   ├── profile.{en,pt}.yaml     # hero, resumo, skills, idiomas
-    │   ├── experience.{en,pt}.yaml  # timeline
-    │   └── work.{en,pt}.yaml        # cards de Selected work
+    ├── data/                 # content collections tipadas (src/content.config.ts)
+    │   ├── profile/{en,pt}.yaml     # hero, resumo, impacto, skills, idiomas
+    │   ├── experience/{en,pt}.yaml  # timeline
+    │   └── work/{en,pt}.yaml        # cards de Selected work
     ├── i18n/                 # strings de UI + helpers de rota
     ├── components/
     ├── layouts/
@@ -117,7 +117,8 @@ Os textos em PT saem do CV em português. Cada card pode ganhar um link para um 
 - **Código:** Expressive Code (`astro-expressive-code`).
 - **Tempo de leitura:** plugin remark.
 - **Tema:** claro/escuro via `prefers-color-scheme` + toggle salvo em `localStorage`, sem flash (script inline no `<head>`).
-- **Tipografia:** Inter + JetBrains Mono, self-hosted pela API de fontes do Astro (provider Fontsource).
+- **Tipografia:** Fraunces (títulos) + IBM Plex Sans (texto) + IBM Plex Mono (números, datas, tags), self-hosted pela API de fontes do Astro (provider Fontsource).
+- **Direção visual:** "livro-razão": papel quente, tinta escura, verde contábil como destaque, números tabulares com pontilhados de extrato. Tokens em `src/styles/global.css`.
 - **Analytics:** `@vercel/analytics`.
 - **Qualidade:** `astro check` + build no CI (GitHub Actions); Lighthouse ≥ 95 nas quatro categorias na home e num post.
 

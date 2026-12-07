@@ -1,0 +1,10 @@
+---
+import { tagPaths } from '../../../lib/routes';
+import TagView from '../../../views/TagView.astro';
+
+export const getStaticPaths = () => tagPaths('pt');
+
+const { name, entries } = Astro.props;
+---
+
+<TagView lang="pt" name={name} entries={entries} />
