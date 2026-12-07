@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../i18n/ui';
+import { localizePath, otherLang, useTranslations } from '../i18n/utils';
+
+interface Props {
+	lang: Lang;
+	alternates?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternates = {} } = Astro.props;
+const t = useTranslations(lang);
+const target = otherLang(lang);
+// Falls back to the other language's home when this page has no translation.
+const switchHref = alternates[target] ?? localizePath(target);
+---
+
+<header class="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-6">
+	<a href={localizePath(lang)} class="font-mono text-sm">~/dexdev</a>
+	<nav class="flex items-center gap-4 text-sm">
+		<a href={localizePath(lang, 'blog')}>{t('nav.blog')}</a>
+		<a href={switchHref} hreflang={target} lang={target}>{t('lang.switch')}</a>
+	</nav>
+</header>

@@ -1,0 +1,18 @@
+---
+import { LINKEDIN_URL } from '../consts';
+import type { Lang } from '../i18n/ui';
+import { localizePath } from '../i18n/utils';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="mx-auto flex w-full max-w-3xl gap-4 px-4 py-8 font-mono text-xs">
+	<span>© {year} André Santos</span>
+	<a href={LINKEDIN_URL} rel="me noopener" target="_blank">LinkedIn</a>
+	<a href={localizePath(lang, 'rss.xml')}>RSS</a>
+</footer>

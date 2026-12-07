@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, useTranslations } from '../i18n/utils';
+
+// Single bilingual 404: static hosts serve one 404 page for every path.
+const en = useTranslations('en');
+const pt = useTranslations('pt');
+---
+
+<BaseLayout title={en('notFound.title')} description={en('notFound.title')} lang="en">
+	<h1 class="text-3xl font-bold">404</h1>
+	<p class="mt-4">{en('notFound.title')} · <a href={localizePath('en')}>{en('notFound.back')}</a></p>
+	<p class="mt-2" lang="pt-BR">{pt('notFound.title')} · <a href={localizePath('pt')}>{pt('notFound.back')}</a></p>
+</BaseLayout>

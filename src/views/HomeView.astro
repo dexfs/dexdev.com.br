@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/ui';
+import { formatDate, localizePath, useTranslations } from '../i18n/utils';
+import { getPosts, postSlug } from '../lib/posts';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const latest = (await getPosts(lang)).slice(0, 3);
+---
+
+<!-- Placeholder home: real sections (hero, impact, work, experience) arrive in phases 2–3. -->
+<BaseLayout
+	title={t('site.title')}
+	description={t('site.description')}
+	lang={lang}
+	alternates={{ en: localizePath('en'), pt: localizePath('pt') }}
+>
+	<h1 class="text-3xl font-bold">André Ferreira Santos</h1>
+	<p class="mt-2">Senior Software Engineer (Go, Node.js, React.js)</p>
+
+	<section class="mt-12">
+		<h2 class="text-xl font-semibold">{t('nav.blog')}</h2>
+		{latest.length === 0 && <p class="mt-4">{t('blog.empty')}</p>}
+		<ul class="mt-4 space-y-2">
+			{
+				latest.map((post) => (
+					<li>
+						<a href={localizePath(lang, `blog/${postSlug(post)}`)}>{post.data.title}</a>
+						<time class="ml-2 font-mono text-xs" datetime={post.data.pubDate.toISOString()}>
+							{formatDate(post.data.pubDate, lang)}
+						</time>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</BaseLayout>

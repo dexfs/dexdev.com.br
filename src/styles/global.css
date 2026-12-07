@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Placeholder tokens; the visual identity is defined in phase 3. */
+@theme {
+	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+	--font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}

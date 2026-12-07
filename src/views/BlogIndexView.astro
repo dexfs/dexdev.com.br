@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/ui';
+import { formatDate, localizePath, useTranslations } from '../i18n/utils';
+import { getListing, postLang, postSlug } from '../lib/posts';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const listing = await getListing(lang);
+---
+
+<BaseLayout
+	title={`${t('blog.title')} · ${t('site.title')}`}
+	description={t('blog.description')}
+	lang={lang}
+	alternates={{ en: localizePath('en', 'blog'), pt: localizePath('pt', 'blog') }}
+>
+	<h1 class="text-3xl font-bold">{t('blog.title')}</h1>
+	{listing.length === 0 && <p class="mt-6">{t('blog.empty')}</p>}
+	<ul class="mt-6 space-y-3">
+		{
+			listing.map(({ post, foreign }) => (
+				<li>
+					<time class="mr-3 font-mono text-xs" datetime={post.data.pubDate.toISOString()}>
+						{formatDate(post.data.pubDate, lang)}
+					</time>
+					<a
+						href={localizePath(postLang(post), `blog/${postSlug(post)}`)}
+						lang={foreign ? postLang(post) : undefined}
+					>
+						{post.data.title}
+					</a>
+					{foreign && <span class="ml-2 text-sm opacity-70">{t('blog.otherLang')}</span>}
+					{post.data.draft && <span class="ml-2 font-mono text-xs uppercase">draft</span>}
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>
