@@ -16,7 +16,7 @@ export const ui = {
 	en: {
 		'site.title': 'André Santos',
 		'site.description':
-			'Senior Software Engineer (Go, Node.js, React.js). Writing about backend, payments and AI-assisted engineering.',
+			'Senior Software Engineer (Go, Node.js, React.js). Writing about software development and architecture.',
 		'nav.about': 'About',
 		'nav.search': 'Search',
 		'nav.skip': 'Skip to content',
@@ -38,7 +38,7 @@ export const ui = {
 		'experience.details': 'Details',
 		'skills.title': 'Skills',
 		'skills.languages': 'Languages',
-		'blog.description': 'Posts about backend, payments and AI-assisted engineering.',
+		'blog.description': 'Posts about software development and architecture.',
 		'blog.empty': 'No posts yet. The first one is on its way.',
 		'blog.otherLang': 'in Portuguese',
 		'tags.title': 'Tagged',
@@ -57,7 +57,7 @@ export const ui = {
 	pt: {
 		'site.title': 'André Santos',
 		'site.description':
-			'Senior Software Engineer (Go, Node.js, React.js). Escrevo sobre backend, pagamentos e engenharia assistida por IA.',
+			'Senior Software Engineer (Go, Node.js, React.js). Escrevo sobre desenvolvimento e arquitetura de software.',
 		'nav.about': 'Sobre',
 		'nav.search': 'Busca',
 		'nav.skip': 'Pular para o conteúdo',
@@ -79,7 +79,7 @@ export const ui = {
 		'experience.details': 'Detalhes',
 		'skills.title': 'Skills',
 		'skills.languages': 'Idiomas',
-		'blog.description': 'Posts sobre backend, pagamentos e engenharia assistida por IA.',
+		'blog.description': 'Posts sobre desenvolvimento e arquitetura de software.',
 		'blog.empty': 'Nenhum post ainda. O primeiro está a caminho.',
 		'blog.otherLang': 'em inglês',
 		'tags.title': 'Tag',
