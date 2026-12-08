@@ -133,7 +133,7 @@ As versões exatas de pacotes e APIs são conferidas na documentação atual (ct
 
 1. **Tema novo:** Claude cria `drafts/YYYY-MM-DD-slug/outline.md` com a estrutura (gancho, tópicos, CTA). Não escreve o post.
 2. **Escrita:** o autor escreve em `src/content/blog/<lang>/<slug>/index.mdx` com `draft: true`.
-3. **Revisão:** Claude registra o feedback em `drafts/.../review.md` (rodada mais recente no topo), com os níveis [Crítico]/[Sugestão]/[Opcional].
+3. **Revisão:** Claude aplica as correções direto no post (ortografia, gramática, pontuação, termos, frontmatter) e registra em `drafts/.../review.md` o que alterou e o que ficou pendente (rodada mais recente no topo), com os níveis [Crítico]/[Sugestão]/[Opcional]. Conteúdo novo (parágrafos, ideias, `description`, fechamento) só com autorização do autor.
    - **Critérios web:** gancho no primeiro parágrafo, uma ideia central, precisão técnica, voz do autor (sem cara de texto de IA), título ≤ 60 caracteres, description de 120–160 caracteres, headings hierárquicos, alt text, links válidos, consistência EN↔PT quando houver tradução.
 4. **Publicação:** PR → preview da Vercel → `draft: false` → merge.
 5. **Versão LinkedIn:** quando pedida, Claude sugere o post curto em `drafts/.../linkedin.md`, seguindo as regras antigas (≤ 3.000 caracteres, sem markdown, gancho em ~210 caracteres, 3–5 hashtags, link para o artigo).

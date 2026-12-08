@@ -35,7 +35,7 @@ drafts/
 - **Autor:** define o tema e escreve o post.
 - **Claude:**
   1. Ao receber um tema, cria `drafts/YYYY-MM-DD-slug/` a partir de `drafts/_template/` e propõe **apenas a estrutura** em `outline.md` (gancho, tópicos, fechamento). Não escreve o post, a menos que o autor peça.
-  2. Quando o autor pedir revisão, revisa o `index.mdx` e registra o feedback em `drafts/.../review.md` (rodada mais recente no topo). Não reescreve o post por conta própria; sugere trechos alternativos pontuais.
+  2. Quando o autor pedir revisão, revisa o `index.mdx`, **aplica direto as correções** (ortografia, gramática, pontuação, termos, frases quebradas, frontmatter) e registra em `drafts/.../review.md` o que alterou e o que ficou pendente (rodada mais recente no topo). **Não cria conteúdo sem permissão:** parágrafos, ideias, argumentos, `description` ou fechamento novos ficam como sugestão no `review.md` até o autor autorizar.
   3. Quando pedido, gera a versão curta para o LinkedIn em `drafts/.../linkedin.md`.
   4. Gera visuais quando o autor pedir. Imagens usadas no post ficam ao lado do `index.mdx`; material de apoio fica em `drafts/.../assets/`.
 
