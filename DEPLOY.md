@@ -18,18 +18,21 @@ Alternativa via CLI: `! npx vercel login` e depois `npx vercel link` / `npx verc
 
 1. No projeto: Settings → Domains → adicione `dexdev.com.br` e `www.dexdev.com.br`.
 2. Marque `www.dexdev.com.br` para **redirecionar** para `dexdev.com.br` (308).
-3. A Vercel mostra os registros DNS esperados. Use os valores exibidos no painel; os de hoje costumam ser:
+3. A Vercel mostra os registros DNS esperados. Os valores são específicos do projeto; copie-os do painel, nunca de outro projeto ou de exemplos antigos:
 
 | Tipo | Nome | Valor |
 |---|---|---|
-| A | `@` (dexdev.com.br) | `76.76.21.21` |
-| CNAME | `www` | `cname.vercel-dns.com` |
+| A | `@` (dexdev.com.br) | IP mostrado em Settings → Domains |
+| CNAME | `www` | destino mostrado em Settings → Domains (formato `<hash>.vercel-dns-0XX.com`) |
 
-## 3. DNS no registro.br
+## 3. DNS na Cloudflare
 
-1. https://registro.br → Painel → `dexdev.com.br` → DNS.
-2. Se o domínio usa os servidores DNS do registro.br, entre em **Editar zona** e crie os dois registros acima. Remova registros A/CNAME antigos para `@` e `www`, se houver.
-3. A propagação leva de minutos a algumas horas. A Vercel emite o certificado HTTPS sozinha quando o DNS resolve.
+O registro.br só aponta os nameservers para a Cloudflare; os registros ficam lá.
+
+1. Cloudflare → `dexdev.com.br` → DNS → Records. Crie os dois registros acima e remova registros A/AAAA/CNAME antigos para `@` e `www`.
+2. **Proxy status: DNS only (nuvem cinza)** nos dois. Com o proxy laranja, a Cloudflare responde com os IPs dela, e a Vercel não consegue confirmar o registro nem validar o certificado (https://vercel.com/docs/domains/managing-dns-records).
+3. Se algum dia ligar o proxy, use SSL/TLS em **Full (strict)**. O modo Flexible causa loop de redirect com a Vercel.
+4. A propagação costuma levar minutos. A Vercel emite o certificado HTTPS sozinha quando o DNS resolve.
 
 ## 4. Conferência
 
