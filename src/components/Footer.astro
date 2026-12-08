@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
 		<span>© {year} André Ferreira Santos</span>
 		<div class="flex gap-5">
 			<a href={LINKEDIN_URL} rel="me noopener" target="_blank" class="hover:text-ink">LinkedIn</a>
-			<a href={localizePath(lang, 'rss.xml')} class="hover:text-ink">RSS</a>
+			<a href={`${localizePath(lang)}rss.xml`} class="hover:text-ink">RSS</a>
 		</div>
 	</div>
 </footer>

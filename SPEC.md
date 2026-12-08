@@ -26,29 +26,34 @@ Substitui o repositório de posts do LinkedIn por um site estático bilíngue co
 ## 2. Mapa do site
 
 ```
-/                     Home EN (one-pager)
-/blog                 Lista de posts EN (+ filtro por tag)
-/blog/<slug>          Post
+/                     Home EN: intro curta + lista de posts (+ filtro por tag)
+/<slug>               Post
+/about                Currículo (one-pager, §2.1)
 /tags/<tag>           Posts por tag
+/search               Busca (Pagefind)
 /rss.xml              Feed EN
 /pt/...               Espelho em PT (mesmas rotas)
 /pt/rss.xml           Feed PT
 /404
 ```
 
-### 2.1 Home (layout A — one-pager)
+Reestruturado em 2026-12-08: os posts passaram para a raiz e o currículo foi para `/about`. Slugs de post não podem colidir com rotas fixas (`about`, `search`, `tags`, `og`, `pt`, `blog`); o build falha se colidirem. `/blog/*` e `/pt/blog/*` redirecionam com 308 para a raiz (`vercel.json`).
 
-1. **Header:** `~/dexdev` · Blog · Work · seletor EN|PT · toggle de tema.
-2. **Hero:** texto do CV, sem alterações.
+**Home:** cargo do CV, nome, uma linha sobre os temas do blog, link "About me", chips de tags e a lista de posts.
+
+**Header (todas as páginas):** `~/dexdev` (home) · About · Search · seletor EN|PT · toggle de tema.
+
+### 2.1 About (layout A — one-pager)
+
+1. **Hero:** texto do CV, sem alterações.
    - EN: "André Ferreira Santos" / "Senior Software Engineer (Go, Node.js, React.js)" / primeira frase do Professional Summary.
    - PT: mesmo título / primeira frase do Resumo Profissional.
-   - CTA: "LinkedIn".
-3. **Impact:** 3 a 4 números do resumo do CV (300K+ faturas/mês, −60% problemas recorrentes, −50% falsos negativos, 10+ anos).
-4. **Selected work:** 4 cards anônimos (§4).
-5. **Experience:** timeline compacta com empresa, cargo, período e stack. Os bullets completos ficam num `<details>` expansível.
-6. **Skills:** agrupadas como no CV.
-7. **Latest posts:** os 3 mais recentes no idioma da página.
-8. **Footer:** LinkedIn, RSS, © ano.
+   - CTA: "LinkedIn" e link de volta para os posts.
+2. **Impact:** 3 a 4 números do resumo do CV (300K+ faturas/mês, −60% problemas recorrentes, −50% falsos negativos, 10+ anos).
+3. **Selected work:** 4 cards anônimos (§4).
+4. **Experience:** timeline compacta com empresa, cargo, período e stack. Os bullets completos ficam num `<details>` expansível.
+5. **Skills:** agrupadas como no CV.
+6. **Footer:** LinkedIn, RSS, © ano.
 
 ### 2.2 Post
 

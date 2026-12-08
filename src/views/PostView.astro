@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import { LINKEDIN_URL } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate, localizePath, useTranslations } from '../i18n/utils';
-import { getAdjacent, getTranslation, minutesRead, postLang, postSlug, tagSlug, type Post } from '../lib/posts';
+import { getAdjacent, getTranslation, minutesRead, postHref as href, postLang, tagSlug, type Post } from '../lib/posts';
 
 interface Props {
 	post: Post;
@@ -19,7 +19,6 @@ const [translation, { older, newer }, { Content }] = await Promise.all([
 	render(post),
 ]);
 const { title, description, pubDate, updatedDate, tags, heroImage } = post.data;
-const href = (p: Post) => localizePath(postLang(p), `blog/${postSlug(p)}`);
 
 const alternates = {
 	[lang]: href(post),

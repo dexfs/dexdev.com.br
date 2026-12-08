@@ -14,7 +14,7 @@ export function useTranslations(lang: Lang) {
 	return (key: UIKey): string => ui[lang][key] ?? ui[defaultLang][key];
 }
 
-/** Path for `lang`, e.g. localizePath('pt', 'blog/foo') -> '/pt/blog/foo/'. */
+/** Path for `lang`, e.g. localizePath('pt', 'tags/go') -> '/pt/tags/go/'. */
 export function localizePath(lang: Lang, path = ''): string {
 	return getRelativeLocaleUrl(lang, path.replace(/^\/+/, ''));
 }

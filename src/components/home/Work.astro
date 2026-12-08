@@ -49,7 +49,7 @@ const t = useTranslations(lang);
 					))}
 				</ul>
 				{item.post && (
-					<a href={localizePath(lang, `blog/${item.post}`)} class="font-mono text-sm text-accent-ink hover:underline">
+					<a href={localizePath(lang, item.post)} class="font-mono text-sm text-accent-ink hover:underline">
 						{t('work.readMore')} →
 					</a>
 				)}

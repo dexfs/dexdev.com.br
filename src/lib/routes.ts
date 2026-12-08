@@ -2,7 +2,10 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import type { Lang } from '../i18n/ui';
 import { localizePath, useTranslations } from '../i18n/utils';
-import { getPosts, getTags, postSlug } from './posts';
+import { getPosts, getTags, postHref, postSlug } from './posts';
+
+// Posts share the root with these routes, so a post slug can't use them.
+const RESERVED_SLUGS = new Set(['about', 'search', 'tags', 'og', 'pt', 'blog', 'rss.xml', '404']);
 
 /** getStaticPaths body shared by /tags/[tag] and /pt/tags/[tag]. */
 export async function tagPaths(lang: Lang) {
@@ -12,12 +15,13 @@ export async function tagPaths(lang: Lang) {
 	}));
 }
 
-/** getStaticPaths body shared by /blog/[...slug] and /pt/blog/[...slug]. */
+/** getStaticPaths body shared by /[slug] and /pt/[slug]. */
 export async function postPaths(lang: Lang) {
-	return (await getPosts(lang)).map((post) => ({
-		params: { slug: postSlug(post) },
-		props: { post },
-	}));
+	return (await getPosts(lang)).map((post) => {
+		const slug = postSlug(post);
+		if (RESERVED_SLUGS.has(slug)) throw new Error(`Post slug "${slug}" (${post.id}) collides with a site route; rename the folder.`);
+		return { params: { slug }, props: { post } };
+	});
 }
 
 export async function rssFeed(lang: Lang, context: APIContext) {
@@ -33,7 +37,7 @@ export async function rssFeed(lang: Lang, context: APIContext) {
 			description: post.data.description,
 			pubDate: post.data.pubDate,
 			categories: post.data.tags,
-			link: localizePath(lang, `blog/${postSlug(post)}`),
+			link: postHref(post),
 		})),
 	});
 }

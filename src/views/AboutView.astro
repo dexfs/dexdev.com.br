@@ -1,0 +1,46 @@
+---
+import Experience from '../components/home/Experience.astro';
+import Hero from '../components/home/Hero.astro';
+import Impact from '../components/home/Impact.astro';
+import Section from '../components/home/Section.astro';
+import Skills from '../components/home/Skills.astro';
+import Work from '../components/home/Work.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/ui';
+import { localizePath, useTranslations } from '../i18n/utils';
+import { getExperience, getProfile, getWork } from '../lib/data';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const [profile, work, experience] = await Promise.all([getProfile(lang), getWork(lang), getExperience(lang)]);
+---
+
+<BaseLayout
+	title={`${t('about.title')} · ${profile.name}`}
+	description={profile.headline}
+	lang={lang}
+	alternates={{ en: localizePath('en', 'about'), pt: localizePath('pt', 'about') }}
+	contained={false}
+>
+	<Hero lang={lang} profile={profile} />
+
+	<Section id="impact" index="01" label={t('impact.title')}>
+		<Impact items={profile.impact} />
+	</Section>
+
+	<Section id="work" index="02" label={t('work.title')}>
+		<Work lang={lang} items={work} />
+	</Section>
+
+	<Section id="experience" index="03" label={t('experience.title')}>
+		<Experience lang={lang} items={experience} />
+	</Section>
+
+	<Section id="skills" index="04" label={t('skills.title')}>
+		<Skills lang={lang} skills={profile.skills} languages={profile.languages} />
+	</Section>
+</BaseLayout>

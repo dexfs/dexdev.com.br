@@ -21,7 +21,7 @@ const t = useTranslations(lang);
 	<div class="mt-12">
 		<PostList lang={lang} entries={entries} />
 	</div>
-	<a href={localizePath(lang, 'blog')} class="mt-8 inline-block font-mono text-sm text-accent-ink hover:underline">
+	<a href={localizePath(lang)} class="mt-8 inline-block font-mono text-sm text-accent-ink hover:underline">
 		← {t('tags.all')}
 	</a>
 </BaseLayout>

@@ -25,6 +25,7 @@ drafts/
 └── YYYY-MM-DD-slug/                       # outline.md, review.md, linkedin.md, assets/
 ```
 
+- Posts ficam na raiz (`/<slug>/`, `/pt/<slug>/`); o currículo fica em `/about`. O slug do post não pode ser `about`, `search`, `tags`, `og`, `pt` nem `blog` (o build falha).
 - Rotas EN e PT espelhadas: toda página nova ganha um arquivo em `pages/` e outro em `pages/pt/`, os dois chamando a mesma view.
 - Toda string de UI vai em `src/i18n/ui.ts`, nos dois idiomas.
 - Frontmatter do post: `title`, `description`, `pubDate`, `updatedDate?`, `tags` (1–5), `translationKey`, `draft`, `heroImage?`. O mesmo `translationKey` liga o post à tradução. A tradução é opcional.

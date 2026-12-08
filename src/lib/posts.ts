@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import getReadingTime from 'reading-time';
 import type { Lang } from '../i18n/ui';
+import { localizePath } from '../i18n/utils';
 
 export type Post = CollectionEntry<'blog'>;
 export type ListingEntry = { post: Post; foreign: boolean };
@@ -18,6 +19,11 @@ export function postLang(post: Post): Lang {
 
 export function postSlug(post: Post): string {
 	return post.id.split('/').slice(1).join('/');
+}
+
+/** Posts live at the site root: /<slug>/ and /pt/<slug>/. */
+export function postHref(post: Post): string {
+	return localizePath(postLang(post), postSlug(post));
 }
 
 /** Whole minutes, at least 1. Counts the raw MDX source, which is close enough. */

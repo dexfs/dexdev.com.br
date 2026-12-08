@@ -29,7 +29,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
 <meta name="theme-color" content="#121412" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title={title} href={new URL(localizePath(lang, 'rss.xml'), Astro.site)} />
+<link rel="alternate" type="application/rss+xml" title={title} href={new URL(`${localizePath(lang)}rss.xml`, Astro.site)} />
 <meta name="generator" content={Astro.generator} />
 
 <Font cssVariable="--font-plex-sans" preload={[{ weight: '400', style: 'normal' }]} />

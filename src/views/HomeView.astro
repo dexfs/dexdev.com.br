@@ -1,16 +1,10 @@
 ---
 import PostList from '../components/PostList.astro';
-import Experience from '../components/home/Experience.astro';
-import Hero from '../components/home/Hero.astro';
-import Impact from '../components/home/Impact.astro';
-import Section from '../components/home/Section.astro';
-import Skills from '../components/home/Skills.astro';
-import Work from '../components/home/Work.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Lang } from '../i18n/ui';
 import { localizePath, useTranslations } from '../i18n/utils';
-import { getExperience, getProfile, getWork } from '../lib/data';
-import { getListing } from '../lib/posts';
+import { getProfile } from '../lib/data';
+import { getListing, getTags } from '../lib/posts';
 
 interface Props {
 	lang: Lang;
@@ -18,13 +12,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const [profile, work, experience, listing] = await Promise.all([
-	getProfile(lang),
-	getWork(lang),
-	getExperience(lang),
-	getListing(lang),
-]);
-const latest = listing.slice(0, 3);
+const [profile, listing, tags] = await Promise.all([getProfile(lang), getListing(lang), getTags(lang)]);
 ---
 
 <BaseLayout
@@ -32,30 +20,39 @@ const latest = listing.slice(0, 3);
 	description={t('site.description')}
 	lang={lang}
 	alternates={{ en: localizePath('en'), pt: localizePath('pt') }}
-	contained={false}
 >
-	<Hero lang={lang} profile={profile} />
-
-	<Section id="impact" index="01" label={t('impact.title')}>
-		<Impact items={profile.impact} />
-	</Section>
-
-	<Section id="work" index="02" label={t('work.title')}>
-		<Work lang={lang} items={work} />
-	</Section>
-
-	<Section id="experience" index="03" label={t('experience.title')}>
-		<Experience lang={lang} items={experience} />
-	</Section>
-
-	<Section id="skills" index="04" label={t('skills.title')}>
-		<Skills lang={lang} skills={profile.skills} languages={profile.languages} />
-	</Section>
-
-	<Section id="writing" index="05" label={t('latest.title')}>
-		{latest.length > 0 ? <PostList lang={lang} entries={latest} /> : <p class="text-ink-muted">{t('blog.empty')}</p>}
-		<a href={localizePath(lang, 'blog')} class="mt-6 inline-block font-mono text-sm text-accent-ink hover:underline">
-			{t('latest.all')} →
+	<section class="border-b border-rule pb-10">
+		<p class="reveal section-label" style="--i:0">{profile.title}</p>
+		<h1 class="reveal mt-3 font-display text-4xl leading-tight font-semibold tracking-tight sm:text-5xl" style="--i:1">
+			{profile.name}
+		</h1>
+		<p class="reveal mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-ink-muted" style="--i:2">
+			{t('blog.description')}
+		</p>
+		<a
+			href={localizePath(lang, 'about')}
+			class="reveal mt-6 inline-block font-mono text-sm text-accent-ink hover:underline"
+			style="--i:3"
+		>
+			{t('home.about')} →
 		</a>
-	</Section>
+	</section>
+
+	{
+		tags.length > 0 && (
+			<ul class="mt-10 flex flex-wrap gap-1.5" aria-label={t('tags.all')}>
+				{tags.map((tag) => (
+					<li>
+						<a href={localizePath(lang, `tags/${tag.slug}`)} class="chip inline-block transition-colors hover:border-accent hover:text-accent-ink">
+							#{tag.name} <span class="figure opacity-60">{tag.entries.length}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+
+	<div class="mt-10">
+		{listing.length > 0 ? <PostList lang={lang} entries={listing} /> : <p class="text-ink-muted">{t('blog.empty')}</p>}
+	</div>
 </BaseLayout>
