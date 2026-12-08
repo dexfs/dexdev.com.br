@@ -148,7 +148,7 @@ As versões exatas de pacotes e APIs são conferidas na documentação atual (ct
 | **3. Design** | Design tokens, tema claro/escuro, header/footer, home completa, layout de post, listagens | Revisão visual aprovada pelo autor (mobile + desktop) |
 | **4. Recursos** | RSS, sitemap, hreflang, OG images, Pagefind, Expressive Code, tempo de leitura, analytics | Itens do §5 verificáveis no build |
 | **5. Deploy** | Repo no GitHub, projeto na Vercel, DNS no registro.br (apex → Vercel, `www` → redirect), CI | `https://dexdev.com.br` no ar com HTTPS |
-| **6. Lançamento** | Primeiro post (sugestão: SDD com Claude Code) com revisão + versão LinkedIn | Post publicado em pelo menos um idioma |
+| **6. Lançamento** | Primeiro post ("Por que este blog", com a transparência sobre o uso de IA) com revisão + versão LinkedIn | Post publicado em pelo menos um idioma |
 
 Os passos que só o autor pode fazer (criar repo e projeto na Vercel, se preferir, e configurar o DNS no registro.br) ficam sinalizados na fase 5.
 
